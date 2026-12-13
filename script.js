@@ -28,17 +28,23 @@ navLinks.forEach(link => {
 
 
 /* =========================================
-   CARRUSEL SLIDER DE GALERÍA
+   CARRUSEL SLIDER DE GALERÍA (REUTILIZABLE)
 ========================================= */
 
-const sliderTrack = document.getElementById("sliderTrack");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
-const dotsContainer = document.getElementById("sliderDots");
+document.querySelectorAll(".slider-container").forEach((container) => {
+    const section = container.closest("section") || container.parentElement;
+    const track = container.querySelector(".slider-track");
+    const prevBtn = container.querySelector(".prev");
+    const nextBtn = container.querySelector(".next");
+    const dotsContainer = section ? section.querySelector(".slider-dots") : null;
 
-if (sliderTrack && prevBtn && nextBtn && dotsContainer) {
-    const slides = Array.from(sliderTrack.children);
+    if (!track || !prevBtn || !nextBtn || !dotsContainer) return;
+
+    const slides = Array.from(track.children);
+    if (slides.length === 0) return;
+
     let currentIndex = 0;
+    dotsContainer.innerHTML = "";
 
     // Crear dinámicamente los indicadores (puntos) según la cantidad de slides
     slides.forEach((_, index) => {
@@ -52,8 +58,8 @@ if (sliderTrack && prevBtn && nextBtn && dotsContainer) {
     const dots = Array.from(dotsContainer.children);
 
     function updateSlider() {
-        sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
-        
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
         dots.forEach((dot, index) => {
             dot.classList.toggle("active", index === currentIndex);
         });
@@ -79,7 +85,7 @@ if (sliderTrack && prevBtn && nextBtn && dotsContainer) {
     //     currentIndex = (currentIndex + 1) % slides.length;
     //     updateSlider();
     // }, 5000);
-}
+});
 
 
 /* =========================================
