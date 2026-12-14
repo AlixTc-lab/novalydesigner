@@ -1,249 +1,451 @@
-/* =========================================
-   MENÚ MÓVIL
-========================================= */
 
-const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
-
-if (menuToggle && navMenu) {
-    menuToggle.addEventListener("click", () => {
-        navMenu.classList.toggle("active");
-    });
-}
+/* =====================================
+   NOVALYDESIGNER
+   JAVASCRIPT PRINCIPAL
+===================================== */
 
 
-/* =========================================
-   CERRAR MENÚ AL HACER CLICK
-========================================= */
+/* =====================================
+   1. MENÚ HAMBURGUESA
+===================================== */
 
-const navLinks = document.querySelectorAll(".nav-menu a");
+document.addEventListener("DOMContentLoaded", function () {
 
-navLinks.forEach(link => {
-    link.addEventListener("click", () => {
-        if (navMenu) {
-            navMenu.classList.remove("active");
-        }
-    });
-});
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
 
+    if (menuToggle && navMenu) {
 
-/* =========================================
-   CARRUSEL SLIDER DE GALERÍA (REUTILIZABLE)
-========================================= */
+        menuToggle.addEventListener("click", function () {
 
-document.querySelectorAll(".slider-container").forEach((container) => {
-    const section = container.closest("section") || container.parentElement;
-    const track = container.querySelector(".slider-track");
-    const prevBtn = container.querySelector(".prev");
-    const nextBtn = container.querySelector(".next");
-    const dotsContainer = section ? section.querySelector(".slider-dots") : null;
+            navMenu.classList.toggle("active");
 
-    if (!track || !prevBtn || !nextBtn || !dotsContainer) return;
-
-    const slides = Array.from(track.children);
-    if (slides.length === 0) return;
-
-    let currentIndex = 0;
-    dotsContainer.innerHTML = "";
-
-    // Crear dinámicamente los indicadores (puntos) según la cantidad de slides
-    slides.forEach((_, index) => {
-        const dot = document.createElement("div");
-        dot.classList.add("dot");
-        if (index === 0) dot.classList.add("active");
-        dot.addEventListener("click", () => goToSlide(index));
-        dotsContainer.appendChild(dot);
-    });
-
-    const dots = Array.from(dotsContainer.children);
-
-    function updateSlider() {
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-        dots.forEach((dot, index) => {
-            dot.classList.toggle("active", index === currentIndex);
         });
+
+        // Cerrar menú al seleccionar una sección
+
+        const menuLinks = navMenu.querySelectorAll("a");
+
+        menuLinks.forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navMenu.classList.remove("active");
+
+            });
+
+        });
+
     }
 
-    function goToSlide(index) {
-        currentIndex = index;
-        updateSlider();
-    }
 
-    nextBtn.addEventListener("click", () => {
-        currentIndex = (currentIndex + 1) % slides.length;
-        updateSlider();
-    });
+    /* =====================================
+       2. CARRUSELES INDEPENDIENTES
+    ===================================== */
 
-    prevBtn.addEventListener("click", () => {
-        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-        updateSlider();
-    });
+    const sliders = document.querySelectorAll(".slider-container");
 
-    // Desplazamiento automático opcional (descomentar si deseas que pase solo cada 5s)
-    // setInterval(() => {
-    //     currentIndex = (currentIndex + 1) % slides.length;
-    //     updateSlider();
-    // }, 5000);
-});
+    sliders.forEach(function (slider) {
 
+        const track = slider.querySelector(".slider-track");
+        const slides = slider.querySelectorAll(".slide");
 
-/* =========================================
-   VENTANA EMERGENTE (MODAL)
-========================================= */
+        const prevButton = slider.querySelector(".slider-btn.prev");
+        const nextButton = slider.querySelector(".slider-btn.next");
 
-const modal = document.getElementById("modal");
-const modalTitle = document.getElementById("modalTitle");
-const modalImage = document.getElementById("modalImage");
-const modalDesc = document.getElementById("modalDesc");
-const modalClose = document.getElementById("modalClose");
-const modalBtn = document.getElementById("modalBtn");
+        const dotsContainer = slider.nextElementSibling;
 
-// Abrir modal con los datos del formato
-function openModal(title, imageSrc, description, whatsappMessage) {
-    if (!modal) return;
-
-    modalTitle.textContent = title;
-    modalImage.src = imageSrc;
-    modalImage.alt = title;
-    modalDesc.textContent = description;
-
-    // Configurar el enlace de WhatsApp con un mensaje personalizado
-    const encodedMsg = encodeURIComponent(whatsappMessage || `Hola, me interesa obtener información sobre ${title}.`);
-    modalBtn.href = `https://wa.me/525524084019?text=${encodedMsg}`; // Reemplazar por tu número real de WhatsApp
-
-    modal.classList.add("active");
-}
-
-function closeModal() {
-    if (modal) {
-        modal.classList.remove("active");
-    }
-}
-
-// Evento para abrir modal al hacer click en los formatos
-const clickableFormats = document.querySelectorAll(".clickable-format");
-
-clickableFormats.forEach(format => {
-    format.addEventListener("click", () => {
-        const title = format.getAttribute("data-title") || "Detalle del servicio";
-        const image = format.getAttribute("data-img") || "img/placeholder.jpg";
-        const desc = format.getAttribute("data-desc") || "Sin descripción disponible.";
-        const msg = format.getAttribute("data-msg") || "";
-
-        openModal(title, image, desc, msg);
-    });
-});
-
-// Eventos para cerrar modal
-if (modalClose) {
-    modalClose.addEventListener("click", closeModal);
-}
-
-// Cerrar al hacer click fuera del contenedor principal
-if (modal) {
-    modal.addEventListener("click", (e) => {
-        if (e.target === modal) {
-            closeModal();
+        if (!track || slides.length === 0) {
+            return;
         }
-    });
-}
 
-// Cerrar al presionar la tecla Escape
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal && modal.classList.contains("active")) {
-        closeModal();
-    }
+        let currentIndex = 0;
+
+        const totalSlides = slides.length;
+
+
+        // Crear puntos de navegación
+
+        if (dotsContainer && dotsContainer.classList.contains("slider-dots")) {
+
+            dotsContainer.innerHTML = "";
+
+            slides.forEach(function (_, index) {
+
+                const dot = document.createElement("button");
+
+                dot.type = "button";
+                dot.classList.add("dot");
+
+                dot.setAttribute("aria-label", "Ir a la imagen " + (index + 1));
+
+                if (index === 0) {
+                    dot.classList.add("active");
+                }
+
+                dot.addEventListener("click", function () {
+
+                    currentIndex = index;
+
+                    updateSlider();
+
+                });
+
+                dotsContainer.appendChild(dot);
+
+            });
+
+        }
+
+
+        // Actualizar posición del carrusel
+
+        function updateSlider() {
+
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            if (dotsContainer && dotsContainer.classList.contains("slider-dots")) {
+
+                const dots = dotsContainer.querySelectorAll(".dot");
+
+                dots.forEach(function (dot, index) {
+
+                    dot.classList.toggle("active", index === currentIndex);
+
+                });
+
+            }
+
+            if (prevButton) {
+
+                prevButton.disabled = totalSlides <= 1;
+
+            }
+
+            if (nextButton) {
+
+                nextButton.disabled = totalSlides <= 1;
+
+            }
+
+        }
+
+
+        // Botón anterior
+
+        if (prevButton) {
+
+            prevButton.addEventListener("click", function () {
+
+                currentIndex--;
+
+                if (currentIndex < 0) {
+
+                    currentIndex = totalSlides - 1;
+
+                }
+
+                updateSlider();
+
+            });
+
+        }
+
+
+        // Botón siguiente
+
+        if (nextButton) {
+
+            nextButton.addEventListener("click", function () {
+
+                currentIndex++;
+
+                if (currentIndex >= totalSlides) {
+
+                    currentIndex = 0;
+
+                }
+
+                updateSlider();
+
+            });
+
+        }
+
+
+        // Inicializar carrusel
+
+        updateSlider();
+
+    });
+
 });
 
 
-/* =========================================
-   ESTRELLAS ADICIONALES
-========================================= */
+/* =====================================
+   3. VENTANA EMERGENTE (MODAL)
+===================================== */
 
-const starsContainer = document.querySelector(".stars");
+document.addEventListener("DOMContentLoaded", function () {
 
-for (let i = 0; i < 35; i++) {
+    const modal = document.getElementById("modal");
 
-    const star = document.createElement("span");
+    const modalTitle = document.getElementById("modalTitle");
 
-    star.innerHTML = "✦";
+    const modalImage = document.getElementById("modalImage");
 
-    star.style.position = "absolute";
+    const modalDesc = document.getElementById("modalDesc");
 
-    star.style.left = Math.random() * 100 + "%";
+    const modalBtn = document.getElementById("modalBtn");
 
-    star.style.top = Math.random() * 100 + "%";
-
-    star.style.fontSize =
-        Math.random() * 8 + 4 + "px";
-
-    star.style.color =
-        Math.random() > .7
-        ? "#00d9ff"
-        : "#ffffff";
-
-    star.style.opacity =
-        Math.random() * .8 + .2;
-
-    star.style.textShadow =
-        "0 0 8px currentColor, 0 0 15px currentColor";
-
-    star.style.animation =
-        `starBlink ${Math.random() * 4 + 2}s infinite alternate`;
-
-    star.style.animationDelay =
-        Math.random() * 4 + "s";
-
-    starsContainer.appendChild(star);
-}
+    const modalClose = document.getElementById("modalClose");
 
 
-/* =========================================
-   ANIMACIÓN DE ESTRELLAS
-========================================= */
+    // Verificar que existan todos los elementos
 
-const style = document.createElement("style");
-
-style.innerHTML = `
-
-@keyframes starBlink {
-
-    0% {
-        opacity: .2;
-        transform: scale(.7);
+    if (
+        !modal ||
+        !modalTitle ||
+        !modalImage ||
+        !modalDesc ||
+        !modalBtn ||
+        !modalClose
+    ) {
+        return;
     }
 
-    50% {
-        opacity: 1;
-        transform: scale(1.4);
+
+    // Seleccionar todas las tarjetas interactivas
+
+    const serviceCards = document.querySelectorAll(".clickable-format");
+
+
+    // Número de WhatsApp
+
+    const whatsappNumber = "525524084019";
+
+
+    // Abrir modal al hacer clic en una tarjeta
+
+    serviceCards.forEach(function (card) {
+
+        card.addEventListener("click", function () {
+
+            const title = card.dataset.title || "Información del servicio";
+
+            const image = card.dataset.img || "";
+
+            const description = card.dataset.desc || "Solicita más información sobre este servicio.";
+
+            const message = card.dataset.msg || "Hola, quisiera más información sobre sus servicios.";
+
+
+            // Colocar información en el modal
+
+            modalTitle.textContent = title;
+
+            modalDesc.textContent = description;
+
+            if (image) {
+
+                modalImage.src = image;
+
+                modalImage.style.display = "block";
+
+            } else {
+
+                modalImage.style.display = "none";
+
+            }
+
+
+            // Crear enlace personalizado de WhatsApp
+
+            const whatsappURL =
+                "https://wa.me/" +
+                whatsappNumber +
+                "?text=" +
+                encodeURIComponent(message);
+
+
+            modalBtn.href = whatsappURL;
+
+            modalBtn.target = "_blank";
+
+            modalBtn.rel = "noopener noreferrer";
+
+
+            // Mostrar ventana emergente
+
+            modal.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+        });
+
+    });
+
+
+    // Función para cerrar modal
+
+    function closeModal() {
+
+        modal.classList.remove("active");
+
+        document.body.style.overflow = "";
+
     }
 
-    100% {
-        opacity: .3;
-        transform: scale(.8);
+
+    // Cerrar con botón X
+
+    modalClose.addEventListener("click", closeModal);
+
+
+    // Cerrar al hacer clic fuera del contenido
+
+    modal.addEventListener("click", function (event) {
+
+        if (event.target === modal) {
+
+            closeModal();
+
+        }
+
+    });
+
+
+    // Cerrar presionando ESC
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeModal();
+
+        }
+
+    });
+
+});
+
+/* =====================================
+   4. AJUSTES FINALES Y ACCESIBILIDAD
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================
+       ACCESIBILIDAD DEL MENÚ
+    ===================================== */
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+
+        menuToggle.setAttribute("aria-label", "Abrir o cerrar menú");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-controls", "navMenu");
+
+        function updateMenuAccessibility() {
+
+            const isOpen = navMenu.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Cerrar menú" : "Abrir menú"
+            );
+
+        }
+
+        menuToggle.addEventListener("click", updateMenuAccessibility);
+
+        navMenu.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", updateMenuAccessibility);
+
+        });
+
     }
 
-}
 
-`;
+    /* =====================================
+       ACCESIBILIDAD DEL MODAL
+    ===================================== */
 
-document.head.appendChild(style);
+    const modal = document.getElementById("modal");
+
+    const modalContent = modal
+        ? modal.querySelector(".modal-content")
+        : null;
+
+    const modalClose = document.getElementById("modalClose");
+
+    if (modal && modalContent && modalClose) {
+
+        modal.setAttribute("role", "dialog");
+
+        modal.setAttribute("aria-modal", "true");
+
+        modal.setAttribute("aria-labelledby", "modalTitle");
+
+        modalClose.setAttribute("aria-label", "Cerrar ventana");
+
+        modalClose.type = "button";
 
 
-/* =========================================
-   EFECTO PARALLAX SUAVE
-========================================= */
+        // Evitar que los clics dentro del contenido
+        // se interpreten como clics fuera del modal.
 
-window.addEventListener("mousemove", (event) => {
+        modalContent.addEventListener("click", function (event) {
 
-    const x =
-        (event.clientX / window.innerWidth - .5) * 10;
+            event.stopPropagation();
 
-    const y =
-        (event.clientY / window.innerHeight - .5) * 10;
+        });
 
-    document.querySelector(".hero-content").style.transform =
-        `translate(${x}px, ${y}px)`;
+    }
+
+
+    /* =====================================
+       PROTECCIÓN DE IMÁGENES
+    ===================================== */
+
+    const images = document.querySelectorAll("img");
+
+    images.forEach(function (img) {
+
+        img.addEventListener("error", function () {
+
+            img.classList.add("image-error");
+
+        });
+
+        img.addEventListener("load", function () {
+
+            img.classList.remove("image-error");
+
+        });
+
+    });
+
+
+    /* =====================================
+       SEGURIDAD EN ENLACES EXTERNOS
+    ===================================== */
+
+    const externalLinks = document.querySelectorAll(
+        'a[target="_blank"]'
+    );
+
+    externalLinks.forEach(function (link) {
+
+        link.rel = "noopener noreferrer";
+
+    });
 
 });

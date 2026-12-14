@@ -1,16 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>novalydesigner</title>
-    
-    <!-- Fuentes Google Fonts -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Archivo CSS -->
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,10 +24,10 @@
         <nav class="navbar">
             <a href="#" class="logo"><span>✦</span>novalydesigner</a>
             <button class="menu-toggle" id="menuToggle">☰</button>
+
             <ul class="nav-menu" id="navMenu">
                 <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#servicios">Servicios </a></li>
-              
+                <li><a href="#servicios">Servicios</a></li>
                 <li><a href="#nosotros">Nosotros</a></li>
                 <li><a href="#galeria">Galería</a></li>
                 <li><a href="#contacto">Contacto</a></li>
@@ -36,7 +35,7 @@
         </nav>
     </header>
 
-    <!-- BOTONES FLOTANTES DE REDES SOCIALES -->
+    <!-- REDES SOCIALES FLOTANTES -->
     <div class="floating-socials">
         <a href="https://wa.me/525524084019" target="_blank" class="float-btn" title="WhatsApp">
             <img src="W.png" alt="WhatsApp">
@@ -53,33 +52,31 @@
     </div>
 
     <!-- HERO / INICIO -->
-  <!-- HERO / INICIO CON VIDEO DE FONDO -->
-<section class="hero" id="inicio">
-    
-    <!-- VIDEO DE FONDO -->
-    <video class="hero-video" autoplay loop muted playsinline poster="img/video-poster.jpg">
-        <source src="presen.mp4" type="video/mp4">
-        Tu navegador no soporta videos HTML5.
-    </video>
+    <section class="hero" id="inicio">
 
-    <!-- CAPA OSCURA DE SUPERPOSICIÓN (Para leer mejor el texto) -->
-    <div class="hero-overlay"></div>
+        <video class="hero-video" autoplay loop muted playsinline poster="img/video-poster.jpg">
+            <source src="presen.mp4" type="video/mp4">
+            Tu navegador no soporta videos HTML5.
+        </video>
 
-    <!-- CONTENIDO Encima del Video -->
-    <div class="hero-content">
-        <span class="hero-small">Diseño digital y papelería creativa </span>
-        <h1>Tu visión  <span>Nuestra magia</span></h1>
-        <p>Diseños  modernos y únicos para tu  evento y negocios </p>
-        <div class="hero-buttons">
-            <a href="#contacto" class="btn btn-primary">Contacto directo</a>
-            
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-small">Diseño digital y papelería creativa</span>
+            <h1>Tu visión <span>Nuestra magia</span></h1>
+            <p>Diseños modernos y únicos para tu evento y negocios</p>
+
+            <div class="hero-buttons">
+                <a href="#contacto" class="btn btn-primary">Contacto directo</a>
+            </div>
         </div>
-    </div>
-    <div class="scroll-down">↓</div>
-</section>
 
-    <!-- SECCIÓN DE FORMATOS Y SERVICIOS DIRECTOS -->
+        <div class="scroll-down">↓</div>
+    </section>
+
+    <!-- FORMATOS Y SERVICIOS -->
     <section class="section" id="servicios">
+
         <div class="section-header">
             <span class="section-tag">Invitaciones Digitales</span>
             <h2>Elige tu <span>Formato</span> Ideal</h2>
@@ -88,60 +85,65 @@
 
         <div class="services-container">
 
-            <!-- FORMATO 1: IMAGEN ESTÁTICA -->
+            <!-- FORMATO 1 -->
             <div class="service-card clickable-format"
-                 data-title="Imagen Estática ($80.00 MXN)"
-                 data-img="estatica.png"
-                 data-desc="Invitación estática de estilo clásico, 
-                 diseñada en formato PNG de alta calidad, lista para compartir 
-                 fácilmente por WhatsApp, redes sociales y otros medios digitales."
-                 data-msg="Hola! Me interesa cotizar la invitación 
-                 en Formato Imagen Estática ($80.00).">
+                data-title="Imagen Estática ($80.00 MXN)"
+                data-img="estatica.png"
+                data-desc="Invitación estática de estilo clásico, diseñada en formato PNG de alta calidad, lista para compartir fácilmente por WhatsApp, redes sociales y otros medios digitales."
+                data-msg="Hola! Me interesa cotizar la invitación en Formato Imagen Estática ($80.00).">
+
                 <span class="service-number">FORMATO 01</span>
-               
                 <h3>Imagen Estática</h3>
                 <p class="service-description">Estilo clásico en PNG de alta resolución. Ideal para compartir rápido.</p>
+
                 <div class="price-top" style="margin-top: 15px;">
                     <strong>$80.00 <small>MXN</small></strong>
                 </div>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
 
-            <!-- FORMATO 2: PDF INTERACTIVO -->
+            <!-- FORMATO 2 -->
             <div class="service-card clickable-format"
-                 data-title="PDF Interactivo ($80.00 MXN)"
-                 data-img="pdf.png"
-                 data-desc="Creamos tu invitación en PDF interactivo, con botones funcionales para que tus invitados tengan toda la información al alcance de un clic. Incluye: &#10;• Botón de ubicación: Acceso directo a Google Maps para encontrar fácilmente el lugar del evento. &#10;• Botón de confirmación: Tus invitados podrán confirmar asistencia de manera rápida y sencilla por WhatsApp. &#10;• Diseño personalizado y adaptado completamente a tu evento."
-                 data-msg="Hola! Me interesa solicitar una invitación en PDF Interactivo ($80.00).">
+                data-title="PDF Interactivo ($80.00 MXN)"
+                data-img="pdf.png"
+                data-desc="Creamos tu invitación en PDF interactivo, con botones funcionales para que tus invitados tengan toda la información al alcance de un clic. Incluye: &#10;• Botón de ubicación: Acceso directo a Google Maps para encontrar fácilmente el lugar del evento. &#10;• Botón de confirmación: Tus invitados podrán confirmar asistencia de manera rápida y sencilla por WhatsApp. &#10;• Diseño personalizado y adaptado completamente a tu evento."
+                data-msg="Hola! Me interesa solicitar una invitación en PDF Interactivo ($80.00).">
+
                 <span class="service-number">FORMATO 02</span>
                 <div class="service-icon">📄</div>
                 <h3>PDF Interactivo</h3>
                 <p class="service-description">Con botones interactivos a Google Maps y confirmación rápida de asistencia.</p>
+
                 <div class="price-top" style="margin-top: 15px;">
                     <strong>$80.00 <small>MXN</small></strong>
                 </div>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
 
-            <!-- FORMATO 3: MINI VIDEO INFANTIL -->
+            <!-- FORMATO 3 -->
             <div class="service-card clickable-format"
-                 data-title="Invitación Mini Video Infantil ($100.00 MXN)"
-                 data-img="mini.png"
-                 data-desc="Video dinámico en formato MP4 perfecto para compartir por redes o WhatsApp. &#10;Incluye: &#10;• Información detallada del evento. &#10;• Galería de fotos del festejado/a. &#10;• 1 canción de fondo a tu elección. &#10;• Textos animados y adaptados a la temática."
-                 data-msg="Hola! Quisiera información sobre la Invitación Mini Video Infantil ($100.00).">
+                data-title="Invitación Mini Video Infantil ($100.00 MXN)"
+                data-img="mini.png"
+                data-desc="Video dinámico en formato MP4 perfecto para compartir por redes o WhatsApp. &#10;Incluye: &#10;• Información detallada del evento. &#10;• Galería de fotos del festejado/a. &#10;• 1 canción de fondo a tu elección. &#10;• Textos animados y adaptados a la temática."
+                data-msg="Hola! Quisiera información sobre la Invitación Mini Video Infantil ($100.00).">
+
                 <span class="service-number">FORMATO 03</span>
                 <div class="service-icon">🎬</div>
                 <h3>Mini Video Infantil</h3>
                 <p class="service-description">Video animado MP4 con música de fondo, fotos y animación de texto.</p>
+
                 <div class="price-top" style="margin-top: 15px;">
                     <strong>$100.00 <small>MXN</small></strong>
                 </div>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
@@ -151,10 +153,9 @@
         </div>
     </section>
 
-    <!-- SECCIÓN DE PÁGINAS WEB (BÁSICA, Media, premium   complementos) -->
-
-
+    <!-- PÁGINAS WEB -->
     <section class="section" id="paginas-web">
+
         <div class="section-header">
             <span class="section-tag">EXPERIENCIA COMPLETA</span>
             <h2>Invitaciones <span>Página Web</span></h2>
@@ -163,128 +164,102 @@
 
         <div class="services-container">
 
-
-  <!-- PÁGINA WEB Básica -->
+            <!-- WEB BÁSICA -->
             <div class="service-card clickable-format"
-                 data-title="Página Web Básica"
-                 data-img="basica.png"
-                 data-desc="Una opción rápida, funcional y hermosa para eventos íntimos o pequeños. &#10;
-                 Incluye:  &#10;• Galería de fotos . &#10;• Bóton a mesa de regalos &#10;• Canción de fondo a tu elección. &#10;•
-                 enlace para compartir la invitación"
-                 data-msg="Hola! Quisiera más detalles sobre la Invitación Página Web Básica.">
+                data-title="Página Web Básica"
+                data-img="basica.png"
+                data-desc="Una opción rápida, funcional y hermosa para eventos íntimos o pequeños. &#10;Incluye: &#10;• Galería de fotos. &#10;• Botón a mesa de regalos. &#10;• Canción de fondo a tu elección. &#10;• Enlace para compartir la invitación."
+                data-msg="Hola! Quisiera más detalles sobre la Invitación Página Web Básica.">
+
                 <span class="service-number">WEB 01</span>
                 <div class="service-icon">🌐</div>
                 <h3>Página Web Básica</h3>
                 <p class="service-description">Elegante, moderna y directa. Perfecta para enviar toda la información clave.</p>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
 
-
-
-            <!-- PÁGINA WEB Media -->
+            <!-- WEB MEDIA -->
             <div class="service-card clickable-format"
-                 data-title="Página Web Media"
-                 data-img="media.png"
-                 data-desc="Una opción rápida, funcional y hermosa para eventos íntimos o pequeños. &#10;
-                 Incluye: &#10;• Contador regresivo hasta la fecha del evento. &#10;• Ubicación en Google Maps. &#10;• Botón de confirmación directa a WhatsApp. &#10;• Galería básica de imágenes y diseño adaptable a celulares. &#10;
-                 código de vestimenta, enlace para compartir la invitación"
-                 data-msg="Hola! Quisiera más detalles sobre la Invitación Página Web Media.">
+                data-title="Página Web Media"
+                data-img="media.png"
+                data-desc="Una opción rápida, funcional y hermosa para eventos íntimos o pequeños. &#10;Incluye: &#10;• Contador regresivo hasta la fecha del evento. &#10;• Ubicación en Google Maps. &#10;• Botón de confirmación directa a WhatsApp. &#10;• Galería básica de imágenes y diseño adaptable a celulares. &#10;• Código de vestimenta y enlace para compartir la invitación."
+                data-msg="Hola! Quisiera más detalles sobre la Invitación Página Web Media.">
+
                 <span class="service-number">WEB 02</span>
                 <div class="service-icon">🌐</div>
                 <h3>Página Web Media</h3>
                 <p class="service-description">Elegante, moderna y directa. Perfecta para enviar toda la información clave.</p>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
 
-
-
-
-            <!-- PÁGINA WEB premium -->
+            <!-- WEB PREMIUM -->
             <div class="service-card clickable-format"
-                 data-title="Página Web premium"
-                 data-img="premium.png"
-                 data-desc="Incluye: &#10;
-• Confirmación de asistencia mediante formulario &#10;
-• Control automático de confirmaciones en Excel &#10;
-• QR para álbum de fotos &#10;
-• Itinerario del evento.. &#10;
-• Galería de fotos &#10;
-• Textos personalizados.. &#10;
-• Sugerencias de hospedaje.&#10;
-• Botones interactivos con ubicación en Google Maps.&#10;
-• Botón para mesa de regalos..&#10;
-• Código de vestimenta..&#10;
-• Canción de fondo.&#10;
-                 data-msg="Hola! Me interesa la Invitación Página Web premium.">
+                data-title="Página Web premium"
+                data-img="premium.png"
+                data-desc="Incluye: &#10;• Confirmación de asistencia mediante formulario &#10;• Control automático de confirmaciones en Excel &#10;• QR para álbum de fotos &#10;• Itinerario del evento &#10;• Galería de fotos &#10;• Textos personalizados &#10;• Sugerencias de hospedaje &#10;• Botones interactivos con ubicación en Google Maps &#10;• Botón para mesa de regalos &#10;• Código de vestimenta &#10;• Canción de fondo."
+                data-msg="Hola! Me interesa la Invitación Página Web premium.">
+
                 <span class="service-number">WEB 03</span>
                 <div class="service-icon">✨</div>
                 <h3>Página Web premium</h3>
                 <p class="service-description">La favorita para Bodas y XV Años. Efectos visuales de impacto y música.</p>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
 
-          
-
-
-
-
-
-  <!-- Complementos  PAQUETES DE PÁGINAS WEB   -->
+            <!-- COMPLEMENTO 1 -->
             <div class="service-card clickable-format"
-                 data-title=" Complemento 1: Pases Digitales Genéricos
-(Disponible en Paquete Básico, Media y Premium) "
-                 data-img="complemento1.png"
-                 data-desc="Diseño de pases digitales en formato PDF y PNG a juego con la temática de tu invitación. &#10;Indican únicamente la cantidad de lugares asignados (ej. Válido por 2 personas, Válido por 4 personas), sin nombre personalizado, listos para reenviar  &#10;"
-                 data-msg="Hola! Deseo cotizar los  Paquetes de Páginas Web básica">
+                data-title="Complemento 1: Pases Digitales Genéricos (Disponible en Paquete Básico, Media y Premium)"
+                data-img="complemento1.png"
+                data-desc="Diseño de pases digitales en formato PDF y PNG a juego con la temática de tu invitación. &#10;Indican únicamente la cantidad de lugares asignados (ej. Válido por 2 personas, Válido por 4 personas), sin nombre personalizado, listos para reenviar."
+                data-msg="Hola! Deseo cotizar los Paquetes de Páginas Web básica">
+
                 <span class="service-number">WEB 04</span>
                 <div class="service-icon">🎟️</div>
-                <h3>Complemento1: Pases Digitales Genéricos
-(Disponible en Paquete Básico, Media y Premium)</h3>
-                <p class="service-description"> Pases digitales  genericos </p>
+                <h3>Complemento 1: Pases Digitales Genéricos (Disponible en Paquete Básico, Media y Premium)</h3>
+                <p class="service-description">Pases digitales genéricos.</p>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
 
-     
-            <!-- Complementos  PAQUETES DE PÁGINAS WEB   -->
+            <!-- COMPLEMENTO 2 -->
             <div class="service-card clickable-format"
-                 data-title=" Complemento2: Link Personalizado por Invitado
-(Disponible  Media y Premium) "
-                 data-img="complemento2.png"
-                 data-desc="Generación de enlaces únicos individuales a partir de la lista de invitados del cliente. &#10;Al abrir su enlace, cada invitado ve su nombre y el número exacto de pases asignados directamente en la invitación web (y al confirmar asistencia, ya sabes exactamente quién respondió).  &#10;"
-                 data-msg="Hola! Deseo cotizar los  Paquetes de Páginas Web básica">
-                <span class="service-number">WEB 04</span>
+                data-title="Complemento 2: Link Personalizado por Invitado (Disponible Media y Premium)"
+                data-img="complemento2.png"
+                data-desc="Generación de enlaces únicos individuales a partir de la lista de invitados del cliente. &#10;Al abrir su enlace, cada invitado ve su nombre y el número exacto de pases asignados directamente en la invitación web (y al confirmar asistencia, ya sabes exactamente quién respondió)."
+                data-msg="Hola! Deseo cotizar los Paquetes de Páginas Web.">
+
+                <span class="service-number">WEB 05</span>
                 <div class="service-icon">🔗</div>
-                <h3>Complemento2: Link Personalizado por Invitado
-(Disponible en Paquete Básico, Media y Premium)</h3>
-                <p class="service-description"> Link personalizado por invitado </p>
+                <h3>Complemento 2: Link Personalizado por Invitado (Disponible Media y Premium)</h3>
+                <p class="service-description">Link personalizado por invitado.</p>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
-
 
         </div>
     </section>
 
-
-
-
-
-<!-- SECCIÓN DE TARJETAS DE PRESENTACIÓN DIGITALES -->
+    <!-- TARJETAS DE PRESENTACIÓN DIGITALES -->
     <section class="section" id="tarjetas-presentacion">
+
         <div class="section-header">
             <span class="section-tag">IMAGEN PROFESIONAL</span>
             <h2>Tarjetas de <span>Presentación</span></h2>
@@ -293,51 +268,57 @@
 
         <div class="services-container">
 
-            <!-- TARJETA DIGITAL ESTÁTICA -->
+            <!-- TARJETA UNA CARA -->
             <div class="service-card clickable-format"
-                 data-title="Tarjeta Presentación una cara"
-                 data-img="tarjetas.png"
-                 data-desc="Tarjetas de presentación impresas en papel fotográfico a una cara. &#10;"
-                 data-msg="Hola! Me interesa cotizar una Tarjeta de Presentación">
+                data-title="Tarjeta Presentación una cara"
+                data-img="tarjetas.png"
+                data-desc="Tarjetas de presentación impresas en papel fotográfico a una cara. &#10;"
+                data-msg="Hola! Me interesa cotizar una Tarjeta de Presentación">
+
                 <span class="service-number">TARJETA 01</span>
                 <div class="service-icon">🪪</div>
-                <h3>Tarjeta  de presentación una cara</h3>
+                <h3>Tarjeta de presentación una cara</h3>
                 <p class="service-description">Tarjeta de presentación impresa en papel fotográfico a una cara. <br> Solo aplica Ecatepec y CDMX</p>
+
                 <div class="price-top" style="margin-top: 15px;">
                     <strong>desde $140 <small>MXN</small></strong>
                 </div>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
 
-            <!-- TARJETA PDF INTERACTIVA -->
+            <!-- TARJETA DOS CARAS -->
             <div class="service-card clickable-format"
-                 data-title="Tarjeta presentación a dos caras"
-                 data-img="tarjetas.png"
-                 data-desc="tarjeta de presetación impresas a dos caras en papael fotográfico. &#10;"
-                 data-msg="Hola! Quisiera solicitar información sobre Tarjetas de presentacióna dos caras">
+                data-title="Tarjeta presentación a dos caras"
+                data-img="tarjetas.png"
+                data-desc="Tarjeta de presentación impresas a dos caras en papel fotográfico. &#10;"
+                data-msg="Hola! Quisiera solicitar información sobre Tarjetas de presentación a dos caras">
+
                 <span class="service-number">TARJETA 02</span>
                 <div class="service-icon">🪪</div>
-                <h3>Tarjeta presetación 2 caras</h3>
-                <p class="service-description">Tarjeta de presentación impresa en papel fotográfico a dos caras. <br> Solo aplica Ecatepec y CDMX </p>
+                <h3>Tarjeta presentación 2 caras</h3>
+                <p class="service-description">Tarjeta de presentación impresa en papel fotográfico a dos caras. <br> Solo aplica Ecatepec y CDMX</p>
+
                 <div class="price-top" style="margin-top: 15px;">
-                    <strong> Desde $170 <small>MXN</small></strong>
+                    <strong>Desde $170 <small>MXN</small></strong>
                 </div>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
-
-         
 
         </div>
     </section>
 
-    <!-- SECCIÓN DE PAPELERÍA CREATIVA E IMPRESOS -->
+
+    <!-- PAPELERÍA CREATIVA E IMPRESOS -->
     <section class="section" id="papeleria-creativa">
+
         <div class="section-header">
             <span class="section-tag">DETALLES FÍSICOS Y HECHOS A MANO</span>
             <h2>Papelería <span>Creativa</span></h2>
@@ -346,216 +327,328 @@
 
         <div class="services-container">
 
-            <!-- 1. INVITACIONES IMPRESAS -->
+            <!-- INVITACIONES IMPRESAS -->
             <div class="service-card clickable-format"
-                 data-title="Invitaciones Impresas "
-                 data-img="iimp.png"
-                 data-desc="Diseño e impresión física de invitaciones  &#10;• Diferentes tipos de papel: opalina y fotográfico. &#10;• pases físicos para invitados • sobre de celofán protector."
-                 data-msg="Hola! Quisiera cotizar una producción de Invitaciones Impresas.">
+                data-title="Invitaciones Impresas"
+                data-img="iimp.png"
+                data-desc="Diseño e impresión física de invitaciones &#10;• Diferentes tipos de papel: opalina y fotográfico. &#10;• Pases físicos para invitados. &#10;• Sobre de celofán protector."
+                data-msg="Hola! Quisiera cotizar una producción de Invitaciones Impresas.">
+
                 <span class="service-number">PAPELERÍA 01</span>
                 <div class="service-icon">💌</div>
                 <h3>Invitaciones Impresas</h3>
-                <p class="service-description">Diseño e impresión de invitaciones digitales </p>
+                <p class="service-description">Diseño e impresión de invitaciones digitales.</p>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
 
-        
-
-            <!-- 4. RECUERDOS Y DETALLES PERSONALIZADOS -->
+            <!-- RECUERDOS PERSONALIZADOS -->
             <div class="service-card clickable-format"
-                 data-title="Recuerdos e Impresos Personalizados"
-                 data-img="iimp.png"
-                 data-desc="Detalles únicos para regalar a tus invitados como agradecimiento. &#10;Incluye: &#10;• Separadores de libros personalizados con listón o borla. &#10;• Tarjetonería para oraciones de recuerdos o misales. &#10;• Libretitas para colorear infantiles con crayolas personalizadas. &#10;• Stickers, sellos adhesivos e impresiones en vinil."
-                 data-msg="Hola! Me interesa cotizar recuerdos e impresos personalizados para mi evento.">
+                data-title="Recuerdos e Impresos Personalizados"
+                data-img="iimp.png"
+                data-desc="Detalles únicos para regalar a tus invitados como agradecimiento. &#10;Incluye: &#10;• Separadores de libros personalizados con listón o borla. &#10;• Tarjetería para oraciones de recuerdos o misales. &#10;• Libretitas para colorear infantiles con crayolas personalizadas. &#10;• Stickers, sellos adhesivos e impresiones en vinil."
+                data-msg="Hola! Me interesa cotizar recuerdos e impresos personalizados para mi evento.">
+
                 <span class="service-number">PAPELERÍA 02</span>
                 <div class="service-icon">🏷️</div>
                 <h3>Recuerdos & Etiquetas</h3>
-                <p class="service-description">Separadores, tarjetonería para oraciones, libretas para colorear, stickers y viniles.</p>
+                <p class="service-description">Separadores, tarjetería para oraciones, libretas para colorear, stickers y viniles.</p>
+
                 <div class="service-button">
                     <span>Ver detalles</span>
                     <span>✦</span>
                 </div>
             </div>
 
-
-
-
-
-
-
-
         </div>
-<!-- SEGUNDA SECCIÓN CON IMÁGENES T -->
-<section class="section" id="galeria-t">
-    <div class="section-header">
-        <span class="section-tag">Galería Artículos de temporada</span>
-        <h2>Artículos de <span>Temporada</span></h2>
-        <p>Explora nuestras colecciones especiales para cada estación del año.</p>
-    </div>
-
-    <div class="slider-container">
-        <button class="slider-btn prev" type="button" aria-label="Anterior">❮</button>
-        <div class="slider-track">
-            <div class="slide"><img src="T1.png" alt="Muestra T1"></div>
-            <div class="slide"><img src="T2.png" alt="Muestra T2"></div>
-            <div class="slide"><img src="T3.png" alt="Muestra T3"></div>
-        </div>
-        <button class="slider-btn next" type="button" aria-label="Siguiente">❯</button>
-    </div>
-
-    <div class="slider-dots"></div>
-</section>
-        
     </section>
 
-    
+
+    <!-- ARTÍCULOS DE TEMPORADA -->
+    <section class="section" id="galeria-t">
+
+        <div class="section-header">
+            <span class="section-tag">Galería Artículos de temporada</span>
+            <h2>Artículos de <span>Temporada</span></h2>
+            <p>Explora nuestras colecciones especiales para cada estación del año.</p>
+        </div>
+
+        <div class="slider-container">
+
+            <button class="slider-btn prev" type="button" aria-label="Anterior">
+                ❮
+            </button>
+
+            <div class="slider-track">
+
+                <div class="slide">
+                    <img src="T1.png" alt="Muestra T1">
+                </div>
+
+                <div class="slide">
+                    <img src="T2.png" alt="Muestra T2">
+                </div>
+
+                <div class="slide">
+                    <img src="T3.png" alt="Muestra T3">
+                </div>
+
+            </div>
+
+            <button class="slider-btn next" type="button" aria-label="Siguiente">
+                ❯
+            </button>
+
+        </div>
+
+        <div class="slider-dots"></div>
+
+    </section>
+
     <!-- SECCIÓN NOSOTROS -->
     <section class="section" id="nosotros">
+
         <div class="about-content">
+
             <div class="about-text">
                 <span class="section-tag">SOBRE NOSOTROS</span>
+
                 <h2>Tu visión, <span>Nuestra magia</span></h2>
+
                 <p>En novalydesigner nos especializamos en transformar la primera impresión de tu evento y negocio en una experiencia digital inolvidable.</p>
+
                 <p>Te ofrecemos soluciones modernas, elegantes y fáciles de compartir.</p>
+
                 <div class="about-stats">
                     <div>
                         <strong>100%</strong>
                         <span>Personalizado</span>
                     </div>
+
                     <div>
                         <strong>HD</strong>
                         <span>Alta Calidad</span>
                     </div>
                 </div>
             </div>
+
             <div class="about-decoration">
+
                 <div class="orb orb-1"></div>
                 <div class="orb orb-2"></div>
+
                 <div class="about-card">
                     <span>✦</span>
                     <h3>novalydesigner</h3>
-                    <p>Diseño digital  & Papelería creativa</p>
+                    <p>Diseño digital & Papelería creativa</p>
                 </div>
+
             </div>
+
         </div>
 
-
-        
-<!-- TERCERA GALERÍA SLIDER -->
-<section class="section" id="galeria-3">
-    <div class="section-header">
-        <span class="section-tag">Opiniones de nuestro clientes</span>
-        <h2>Opiniones <span>Clientes</span></h2>
-        <p>Descubre lo que nuestros clientes piensan de nuestros servicios.</p>
-    </div>
-
-    <div class="slider-container">
-        <button class="slider-btn prev">❮</button>
-        <div class="slider-track">
-            <div class="slide"><img src="m1.png" alt="Muestra 1"></div>
-            <div class="slide"><img src="m2.png" alt="Muestra 2"></div>
-            <div class="slide"><img src="m3.png" alt="Muestra 3"></div>
-            <div class="slide"><img src="m4.png" alt="Muestra 4"></div>
-            <div class="slide"><img src="m5.png" alt="Muestra 5"></div>
-        </div>
-        <button class="slider-btn next">❯</button>
-    </div>
-    <div class="slider-dots"></div>
-</section>
     </section>
 
-    <!-- GALERÍA SLIDER -->
-    <section class="section" id="galeria">
+
+    <!-- OPINIONES DE NUESTROS CLIENTES -->
+    <section class="section" id="galeria-3">
+
         <div class="section-header">
-            <span class="section-tag">NUESTRO TRABAJO</span>
-            <h2>Muestras de <span>Diseños</span></h2>
-            <p>Explora  nuestros servicios</p>
+            <span class="section-tag">Opiniones de nuestro clientes</span>
+
+            <h2>Opiniones <span>Clientes</span></h2>
+
+            <p>Descubre lo que nuestros clientes piensan de nuestros servicios.</p>
         </div>
 
         <div class="slider-container">
-            <button class="slider-btn prev" id="prevBtn">❮</button>
-            <div class="slider-track" id="sliderTrack">
-                <div class="slide"><img src="i1.png" alt="Muestra 1"></div>
-                <div class="slide"><img src="i2.png" alt="Muestra 2"></div>
-                <div class="slide"><img src="i3.png" alt="Muestra 3"></div>
-                <div class="slide"><img src="i4.png" alt="Muestra 4"></div>
-              
+
+            <button class="slider-btn prev" type="button" aria-label="Anterior">
+                ❮
+            </button>
+
+            <div class="slider-track">
+
+                <div class="slide">
+                    <img src="m1.png" alt="Opinión de cliente 1">
+                </div>
+
+                <div class="slide">
+                    <img src="m2.png" alt="Opinión de cliente 2">
+                </div>
+
+                <div class="slide">
+                    <img src="m3.png" alt="Opinión de cliente 3">
+                </div>
+
+                <div class="slide">
+                    <img src="m4.png" alt="Opinión de cliente 4">
+                </div>
+
+                <div class="slide">
+                    <img src="m5.png" alt="Opinión de cliente 5">
+                </div>
+
             </div>
-            <button class="slider-btn next" id="nextBtn">❯</button>
+
+            <button class="slider-btn next" type="button" aria-label="Siguiente">
+                ❯
+            </button>
+
         </div>
-        <div class="slider-dots" id="sliderDots"></div>
+
+        <div class="slider-dots"></div>
+
     </section>
 
-    <!-- SECCIÓN CONTACTO -->
-    <section class="section" id="contacto">
+
+    <!-- GALERÍA PRINCIPAL DE DISEÑOS -->
+    <section class="section" id="galeria">
+
         <div class="section-header">
-            <span class="section-tag">CONTACTO DIRECTO</span>
-            <h2>¿Listo para <span>Comenzar?</span></h2>
-            <p>Escríbenos por cualquiera de nuestros medios y te atenderemos con gusto.</p>
+            <span class="section-tag">NUESTRO TRABAJO</span>
+
+            <h2>Muestras de <span>Diseños</span></h2>
+
+            <p>Explora nuestros servicios.</p>
         </div>
 
-        <div class="social-container">
-            <a href="https://wa.me/525524084019" target="_blank" class="social-card whatsapp">
-                <div class="social-icon"><img src="w.png" alt="WhatsApp"></div>
-                <div>
-                    <strong>WhatsApp Directo</strong>
-                    <span>Respuesta rápida y cotizaciones</span>
-                </div>
-                <b>→</b>
-            </a>
+        <div class="slider-container">
 
-            <a href="https://www.facebook.com/share/19dqgg8iZw/" target="_blank" class="social-card facebook">
-                <div class="social-icon"><img src="f.png" alt="Facebook"></div>
-                <div>
-                    <strong>Facebook</strong>
-                    <span>Visita nuestra página de novalydesigner</span>
-                </div>
-                <b>→</b>
-            </a>
+            <button class="slider-btn prev" type="button" aria-label="Anterior">
+                ❮
+            </button>
 
-            <a href="https://www.instagram.com/novalydesigner?stkn=Zzc1NHNiZ3Y5OTJi" target="_blank" class="social-card instagram">
-                <div class="social-icon"><img src="i.png" alt="Instagram"></div>
-                <div>
-                    <strong>Instagram</strong>
-                    <span>Conoce nuestro catálogo visual</span>
-                </div>
-                <b>→</b>
-            </a>
+            <div class="slider-track">
 
-            <a href="https://www.tiktok.com/@novalydesigner?is_from_webapp=1&sender_device=pc" target="_blank" class="social-card tiktok">
-                <div class="social-icon"><img src="t.png" alt="TikTok"></div>
-                <div>
-                    <strong>TikTok</strong>
-                    <span>Mira nuestros videos demostrativos</span>
+                <div class="slide">
+                    <img src="i1.png" alt="Muestra 1">
                 </div>
-                <b>→</b>
-            </a>
+
+                <div class="slide">
+                    <img src="i2.png" alt="Muestra 2">
+                </div>
+
+                <div class="slide">
+                    <img src="i3.png" alt="Muestra 3">
+                </div>
+
+                <div class="slide">
+                    <img src="i4.png" alt="Muestra 4">
+                </div>
+
+            </div>
+
+            <button class="slider-btn next" type="button" aria-label="Siguiente">
+                ❯
+            </button>
+
         </div>
+
+        <div class="slider-dots"></div>
+
     </section>
+<!-- =====================================
+     SECCIÓN CONTACTO
+===================================== -->
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-logo">✦ novalydesigner</div>
-        <p>Invitaciones Digitales & Desarrollo Web Profesional</p>
-        <div class="footer-line"></div>
-        <span>© 2026 novalydesigner. Todos los derechos reservados.</span>
-    </footer>
-
-    <!-- VENTANA EMERGENTE (MODAL) -->
-    <div class="modal" id="modal">
-        <div class="modal-content">
-            <button class="modal-close" id="modalClose">&times;</button>
-            <h3 id="modalTitle">Título del servicio</h3>
-            <img id="modalImage" src="img/placeholder.jpg" alt="Imagen del servicio">
-            <p id="modalDesc">Descripción completa del servicio o formato...</p>
-            <a href="#" target="_blank" id="modalBtn" class="btn btn-primary"> Msg WhatsApp</a>
-        </div>
+<section class="section" id="contacto">
+    <div class="section-header">
+        <span class="section-tag">CONTACTO DIRECTO</span>
+        <h2>¿Listo para <span>Comenzar?</span></h2>
+        <p>Escríbenos por cualquiera de nuestros medios y te atenderemos con gusto.</p>
     </div>
 
-    <!-- Archivo JS -->
-    <script src="script.js"></script>
+    <div class="social-container">
+
+        <a href="https://wa.me/525524084019" target="_blank" class="social-card whatsapp">
+            <div class="social-icon"><img src="w.png" alt="WhatsApp"></div>
+            <div>
+                <strong>WhatsApp Directo</strong>
+                <span>Respuesta rápida y cotizaciones</span>
+            </div>
+            <b>→</b>
+        </a>
+
+        <a href="https://www.facebook.com/share/19dqgg8iZw/" target="_blank" class="social-card facebook">
+            <div class="social-icon"><img src="f.png" alt="Facebook"></div>
+            <div>
+                <strong>Facebook</strong>
+                <span>Visita nuestra página de novalydesigner</span>
+            </div>
+            <b>→</b>
+        </a>
+
+        <a href="https://www.instagram.com/novalydesigner?stkn=Zzc1NHNiZ3Y5OTJi" target="_blank" class="social-card instagram">
+            <div class="social-icon"><img src="i.png" alt="Instagram"></div>
+            <div>
+                <strong>Instagram</strong>
+                <span>Conoce nuestro catálogo visual</span>
+            </div>
+            <b>→</b>
+        </a>
+
+        <a href="https://www.tiktok.com/@novalydesigner?is_from_webapp=1&sender_device=pc" target="_blank" class="social-card tiktok">
+            <div class="social-icon"><img src="t.png" alt="TikTok"></div>
+            <div>
+                <strong>TikTok</strong>
+                <span>Mira nuestros videos demostrativos</span>
+            </div>
+            <b>→</b>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+    <div class="footer-logo">✦ novalydesigner</div>
+
+    <p>Invitaciones Digitales & Desarrollo Web Profesional</p>
+
+    <div class="footer-line"></div>
+
+    <span>© 2026 novalydesigner. Todos los derechos reservados.</span>
+</footer>
+
+
+<!-- =====================================
+     VENTANA EMERGENTE (MODAL)
+===================================== -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <button class="modal-close" id="modalClose">&times;</button>
+
+        <h3 id="modalTitle">Título del servicio</h3>
+
+        <img id="modalImage" src="img/placeholder.jpg" alt="Imagen del servicio">
+
+        <p id="modalDesc">Descripción completa del servicio o formato...</p>
+
+        <a href="#" target="_blank" id="modalBtn" class="btn btn-primary">
+            Msg WhatsApp
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     ARCHIVO JAVASCRIPT
+===================================== -->
+
+<script src="script.js"></script>
+
 </body>
 </html>
